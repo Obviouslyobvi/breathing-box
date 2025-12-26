@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breathing Box</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#eaf2ff;font-family:system-ui}
+.wrap{width:92vw;max-width:520px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06)}
+canvas{width:100%;border-radius:14px}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px}
+button{background:#4fa3ff;color:#081428;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
+input{flex:1}
+.status{text-align:center;margin-top:10px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<canvas id="c" width="520" height="360"></canvas>
+<div class="row">
+<button id="btn">Run</button>
+<input id="spd" type="range" min="0.5" max="2" step="0.05" value="1">
+</div>
+<div class="status" id="txt">Press Run</div>
+</div>
+
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d")
+const btn=document.getElementById("btn"),spd=document.getElementById("spd"),txt=document.getElementById("txt")
+let run=false,phase="in",t=0,last=performance.now()
+const IN=4,OUT=6
+const ease=t=>.5-.5*Math.cos(Math.PI*t)
+
+function draw(s){
+x.fillStyle="#0b1220";x.fillRect(0,0,c.width,c.height)
+let side=Math.min(c.width,c.height)*(0.42+0.46*s)
+x.fillStyle="rgba(120,190,255,.3)"
+x.fillRect(c.width/2-side/2,c.height/2-side/2,side,side)
+}
+
+function loop(now){
+if(run){
+let dt=(
